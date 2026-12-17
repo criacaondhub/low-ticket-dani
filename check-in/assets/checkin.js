@@ -281,7 +281,6 @@
     return i;
   }
 
-  var travaAvanco = false;
   function opcoes(p) {
     var multi = p.tipo === 'varias';
     var exclusivas = p.exclusivas || [];
@@ -324,19 +323,16 @@
           pinta([o]);
           agenda(p.id, o, 0);
           var outro = document.getElementById('campo-' + est.passo + '-outro');
+          /* Não avança sozinho: um clique errado se corrige na mesma tela, e
+             quem segue é o "Próxima". "Outro" abre o campo para escrever. */
           if (p.outro && o === p.outro) {
-            /* "Outro": abre o campo e espera a pessoa escrever. */
             outro.hidden = false;
             setTimeout(function () { outro.focus(); }, 50);
-            return;
-          }
-          if (outro && !outro.hidden) {
+          } else if (outro && !outro.hidden) {
             outro.hidden = true; outro.value = '';
             delete est.respostas[p.id + '_outro']; salva();
             agenda(p.id + '_outro', '', 0);
           }
-          /* Uma opção só: escolheu, segue (o Voltar corrige). */
-          if (!travaAvanco) { travaAvanco = true; setTimeout(function () { travaAvanco = false; avanca(); }, 280); }
         }
       });
       wrap.appendChild(b);
@@ -401,6 +397,7 @@
     el.carregando.hidden = true;
     el.formulario.hidden = true;
     el.final.hidden = false;
+    document.querySelector('.pagina').classList.add('fim');
     var grupo = cfg && cfg.final && cfg.final.grupo_whatsapp;
     if (grupo) { el.botaoGrupo.href = grupo; el.finalGrupo.hidden = false; }
     window.scrollTo(0, 0);
