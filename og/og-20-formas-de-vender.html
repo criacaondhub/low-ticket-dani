@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Fonte da imagem de compartilhamento (1200x630). O fundo (grade, brilho e
+     diagrama) é a arte original com os textos da esquerda apagados:
+     fundo-20-funis.png (o mesmo da LP 20 funis).
+     Para gerar o JPG: bash og/render.sh og-20-formas-de-vender.html ../20-formas-de-vender/assets/og-image-v2.jpg -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../20-funis/assets/fonts.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #06120E url(fundo-20-funis.png) no-repeat 0 0 / 1200px 630px;
+    font-family: 'Inter', sans-serif; color: #EAF3EE;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Headline, subline e CTA: um bloco centralizado na vertical (106px de
+     respiro acima e abaixo da tinta; o top:-7px compensa o espaço que a
+     linha da headline tem acima das maiúsculas). Espaço entre os três: 40px,
+     medido da base da linha de um ao topo das maiúsculas do seguinte. As
+     margens são esse valor já descontado o respiro interno de cada linha. */
+  .bloco {
+    position: absolute; left: 72px; top: -7px; bottom: 0; width: 600px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  }
+  h1 {
+    margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 44px; line-height: 1.1; letter-spacing: -0.03em;
+    max-width: 540px; text-wrap: balance;
+    margin-bottom: 24px;
+  }
+  .gt { background: linear-gradient(90deg, #E4FF6A, #2EE6A6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p b { color: #C8F53D; font-weight: 600; }
+  p { margin: 0; font-size: 23px; line-height: 34px; color: #C5D8CD; max-width: 540px; margin-bottom: 31px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 60px; padding: 0 34px; border-radius: 999px;
+    background: linear-gradient(180deg, #E4FF6A, #A6E92B);
+    color: #06120E; font-weight: 600; font-size: 18px; letter-spacing: .01em;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.4) inset, 0 12px 40px rgba(200,245,61,.35);
+  }
+</style>
+</head>
+<body>
+<div class="bloco">
+  <h1 id="h">Indicação, Redes Sociais ou Tráfego Pago, <span class="gt">89% das empresas no Brasil</span> dependem somente disso para vender mais.</h1>
+  <p id="s">Existem <b>20 novas formas</b> de você vender mais.<br>Passo a passo simples.</p>
+  <div class="btn" id="c">QUERO 20 NOVAS FORMAS DE VENDER MAIS</div>
+</div>
+</body>
+</html>

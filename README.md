@@ -5,11 +5,14 @@ Páginas estáticas servidas por nginx, em container no Swarm, atrás do Traefik
 | Caminho | O que é |
 |---|---|
 | `/` | redireciona (302) para `/20-funis/`, mantendo a query string |
-| `/20-funis/` | LP dos 20 funis de marketing (pasta `20-funis/`) |
+| `/20-funis/` | LP dos 20 funis de marketing, V1 (pasta `20-funis/`, checkout Kiwify `2dFtpZH`) |
+| `/20-formas-de-vender/` | V2 do teste A/B, copy para quem não é de marketing (pasta `20-formas-de-vender/`, checkout Kiwify `HeizQ1x`) |
 | `www.` | redireciona (301) para o domínio sem www |
 
 ## Dados da LP
-Os dados variáveis (checkout, WhatsApp, rodapé, FAQ) estão direto no `20-funis/index.html`.
+Os dados variáveis (checkout, WhatsApp, rodapé, FAQ) estão direto no `index.html` de cada LP.
+LP nova: pasta na raiz do repo, `COPY` no Dockerfile e o nome na regra de barra final do `nginx.conf`.
+Imagem de compartilhamento: fonte em `og/`, gerada com `og/render.sh`.
 Se a página voltar a ter marcadores `__ASSIM__`, o build de produção falha até serem trocados.
 
 ## Prévia (antes do deploy)
