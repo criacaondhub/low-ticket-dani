@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Fonte da imagem de compartilhamento (1200x630). O fundo (grade, brilho e
+     diagrama) é a arte original com os textos da esquerda apagados:
+     fundo-20-funis.png. Para gerar o JPG: bash og/render.sh -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../20-funis/assets/fonts.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #06120E url(fundo-20-funis.png) no-repeat 0 0 / 1200px 630px;
+    font-family: 'Inter', sans-serif; color: #EAF3EE;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Headline, subline e CTA: um bloco centralizado na vertical (120px de
+     respiro acima e abaixo da tinta; o top:-10px compensa o espaço que a
+     linha da headline tem acima das maiúsculas). Espaço entre os três: 40px,
+     medido da base da linha de um ao topo das maiúsculas do seguinte. As
+     margens são esse valor já descontado o respiro interno de cada linha. */
+  .bloco {
+    position: absolute; left: 72px; top: -10px; bottom: 0; width: 600px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  }
+  h1 {
+    margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 70px; line-height: 1.0; letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+  .gt { background: linear-gradient(90deg, #E4FF6A, #2EE6A6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 0; font-size: 25px; line-height: 36px; color: #C5D8CD; max-width: 500px; margin-bottom: 31px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 64px; padding: 0 40px; border-radius: 999px;
+    background: linear-gradient(180deg, #E4FF6A, #A6E92B);
+    color: #06120E; font-weight: 600; font-size: 20px; letter-spacing: .01em;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.4) inset, 0 12px 40px rgba(200,245,61,.35);
+  }
+</style>
+</head>
+<body>
+<div class="bloco">
+  <h1 id="h">Você roda 2 ou 3<br>funis de vendas.<br><span class="gt">Existem 20.</span></h1>
+  <p id="s">O mapa completo dos funis que geram demanda para qualquer negócio.</p>
+  <div class="btn" id="c">QUERO OS 20 FUNIS</div>
+</div>
+</body>
+</html>
