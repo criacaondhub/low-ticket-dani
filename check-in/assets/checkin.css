@@ -1,0 +1,149 @@
+/* Identidade dos 20 funis (cores, fontes, grade, botão e pílula vêm da LP:
+   20-funis/assets/style.css). */
+:root {
+  --fundo: #06120E;
+  --cartao: #0F241B;
+  --borda: #1F3D31;
+  --borda-2: #2A5242;
+  --texto: #EAF3EE;
+  --texto-2: #C5D8CD;
+  --texto-3: #A9C2B5;
+  --lima: #C8F53D;
+  --lima-claro: #E4FF6A;
+  --verde: #2EE6A6;
+  --erro: #FF8A7A;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  font-family: 'Inter', system-ui, sans-serif; color: var(--texto); background: var(--fundo);
+  -webkit-font-smoothing: antialiased;
+}
+h1 { font-family: 'Space Grotesk', 'Inter', sans-serif; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+[hidden] { display: none !important; }
+.nowrap { white-space: nowrap; }
+
+/* Grade e brilhos do hero da LP, fixos atrás de tudo. */
+.fundo {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(600px 600px at 85% 10%, rgba(46,230,166,.16), transparent 65%),
+    radial-gradient(520px 520px at 5% 100%, rgba(200,245,61,.10), transparent 65%),
+    linear-gradient(rgba(200,245,61,.05) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(200,245,61,.05) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+
+.pagina {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 760px; margin: 0 auto;
+  padding: 48px 20px 64px;
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+}
+.bloco { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+.pill {
+  display: inline-flex; align-items: center; border: 1px solid var(--borda-2); background: #0C2018;
+  color: #D5F58A; font-size: 12px; font-weight: 600; letter-spacing: .06em; padding: 8px 14px; border-radius: 999px;
+}
+.gt { background: linear-gradient(90deg, var(--lima-claro), var(--verde)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.topo { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.topo h1, .final h1 { font-size: clamp(30px, 5.2vw, 48px); line-height: 1.05; }
+.sub { font-size: clamp(17px, 2.2vw, 20px); line-height: 1.5; color: var(--texto); max-width: 600px; text-align: center; }
+.sub2 { font-size: 15px; line-height: 1.6; color: var(--texto-3); max-width: 560px; text-align: center; }
+strong { font-weight: 700; color: var(--texto); }
+
+/* Progresso */
+.progresso { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.progresso-texto { display: flex; justify-content: space-between; font-size: 13px; color: var(--texto-3); }
+.progresso-barra { height: 6px; border-radius: 999px; background: #0C2018; border: 1px solid var(--borda); overflow: hidden; }
+#progresso-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--lima-claro), var(--verde)); transition: width .45s cubic-bezier(.2,.8,.2,1); }
+
+/* Cartão da pergunta */
+.cartao {
+  width: 100%; max-width: 560px;
+  background: linear-gradient(165deg, #12301F, #0A1913);
+  border: 1px solid var(--borda-2); border-radius: 24px; padding: 28px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.35), 0 0 60px rgba(200,245,61,.06);
+  display: flex; flex-direction: column; gap: 18px;
+}
+#pergunta { display: flex; flex-direction: column; gap: 16px; }
+#pergunta.entra { animation: entra .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; }
+.hint { font-size: 14px; color: var(--texto-3); margin-top: -8px; }
+
+.campo {
+  width: 100%; min-height: 54px; padding: 0 16px; border-radius: 14px;
+  background: rgba(6,18,14,.65); border: 1px solid var(--borda-2); color: var(--texto);
+  font: 500 17px 'Inter', sans-serif; outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.campo::placeholder { color: #5E7A6C; }
+.campo:focus { border-color: var(--lima); box-shadow: 0 0 0 3px rgba(200,245,61,.18); }
+
+.opcoes { display: flex; flex-direction: column; gap: 10px; }
+.opcao {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 12px 16px;
+  border-radius: 14px; border: 1px solid var(--borda-2); background: rgba(6,18,14,.55);
+  color: var(--texto); font: 500 16px/1.35 'Inter', sans-serif; text-align: left; cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.opcao:hover { border-color: #3D6B57; }
+.opcao:active { transform: scale(.99); }
+.opcao:focus-visible { outline: 2px solid var(--lima); outline-offset: 2px; }
+.marca {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #4C7766;
+  display: grid; place-items: center; font-size: 13px; font-weight: 800; color: var(--fundo);
+}
+.varias .marca { border-radius: 7px; }
+.opcao[aria-pressed="true"] { border-color: var(--lima); background: rgba(200,245,61,.09); }
+.opcao[aria-pressed="true"] .marca { background: var(--lima); border-color: var(--lima); }
+.opcao[aria-pressed="true"] .marca::after { content: '✓'; }
+
+.erro { color: var(--erro); font-size: 14px; min-height: 0; }
+.erro:empty { display: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  min-height: 58px; padding: 0 32px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, var(--lima-claro), #A6E92B); color: var(--fundo);
+  font: 700 17px 'Inter', sans-serif; letter-spacing: .01em; text-decoration: none;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.4) inset, 0 12px 40px rgba(200,245,61,.3);
+  transition: filter .15s, transform .1s;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: scale(.99); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn-wa { width: auto; background: #22C55E; color: #07210F; box-shadow: 0 10px 30px rgba(34,197,94,.3); margin-top: 6px; }
+
+.rodape-cartao { display: flex; justify-content: space-between; align-items: center; min-height: 20px; }
+.voltar { background: none; border: 0; padding: 4px 0; color: var(--texto-3); font: 500 14px 'Inter', sans-serif; cursor: pointer; }
+.voltar:hover { color: var(--texto); }
+.voltar[hidden] { display: inline-block !important; visibility: hidden; }
+.salvo { font-size: 12.5px; color: #6F9483; transition: opacity .3s; }
+
+/* Final */
+.final { text-align: center; padding-top: 24px; gap: 18px; }
+.selo {
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--lima-claro), var(--verde)); color: var(--fundo);
+  font-size: 38px; font-weight: 800; box-shadow: 0 0 60px rgba(200,245,61,.45);
+}
+#final-grupo { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+@media (max-width: 520px) {
+  .pagina { padding: 32px 16px 48px; gap: 22px; }
+  /* Da 2ª pergunta em diante, no celular, o cabeçalho encolhe: as opções
+     ficam visíveis sem rolar. */
+  .compacto .topo h1 { font-size: 24px; }
+  .compacto .topo .sub, .compacto .topo .sub2 { display: none; }
+  .compacto { gap: 18px; }
+  .cartao { padding: 22px 18px; border-radius: 20px; }
+  .label { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pergunta.entra { animation: none; }
+  #progresso-fill { transition: none; }
+}

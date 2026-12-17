@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-in do aluno | 20 funis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06120E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/checkin.css">
+</head>
+<body>
+<div class="fundo" aria-hidden="true"></div>
+
+<main class="pagina">
+  <span class="pill">20 FUNIS · CHECK-IN DO ALUNO</span>
+
+  <section id="formulario" class="bloco" hidden>
+    <header class="topo">
+      <h1>Parabéns, sua compra <span class="gt">foi aprovada!</span></h1>
+      <p class="sub">Agora só falta você preencher o <strong>Check-in do aluno</strong>.</p>
+      <p class="sub2">Essa pesquisa serve para te conhecermos melhor e construirmos produtos cada vez melhores para você.</p>
+    </header>
+
+    <div class="progresso" aria-hidden="true">
+      <div class="progresso-texto"><span id="passo-texto">Pergunta 1 de 1</span><span id="passo-pct">0%</span></div>
+      <div class="progresso-barra"><div id="progresso-fill"></div></div>
+    </div>
+
+    <form id="cartao" class="cartao" novalidate>
+      <div id="pergunta" aria-live="polite"></div>
+      <p id="erro" class="erro" role="alert"></p>
+      <button type="submit" id="proxima" class="btn">Próxima</button>
+      <div class="rodape-cartao">
+        <button type="button" id="voltar" class="voltar">← Voltar</button>
+        <span id="salvo" class="salvo" aria-live="polite"></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="final" class="bloco final" hidden>
+    <div class="selo" aria-hidden="true">✓</div>
+    <h1>Check-in <span class="gt">concluído.</span></h1>
+    <p class="sub">Os acessos foram enviados para o seu <span class="nowrap">e-mail</span>. Confira também a caixa de spam e a aba Promoções.</p>
+    <div id="final-grupo" hidden>
+      <p class="sub2">Aproveite para entrar no <strong>Grupo de Avisos</strong> exclusivo para alunos. É um grupo fechado, apenas para avisos.</p>
+      <a id="botao-grupo" class="btn btn-wa" href="#" target="_blank" rel="noopener">Entrar no Grupo de Avisos</a>
+    </div>
+  </section>
+
+  <section id="carregando" class="bloco">
+    <p class="sub2">Carregando…</p>
+  </section>
+</main>
+
+<script src="assets/checkin.js"></script>
+</body>
+</html>

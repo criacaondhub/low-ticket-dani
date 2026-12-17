@@ -28,7 +28,135 @@ services:
         - traefik.http.routers.lowticket-www.tls.certresolver=letsencryptresolver
         - traefik.http.routers.lowticket-www.service=lowticket
 
+  # API do check-in (pasta api/): grava as respostas aos poucos e serve o
+  # dash. Segredos e primeiro deploy: api/README.md.
+  api:
+    image: lowticket-api:latest
+    environment:
+      PGHOST: db
+      PGUSER: lowticket
+      PGDATABASE: lowticket
+      PGPASSWORD_FILE: /run/secrets/lowticket_db_password
+      DASH_USER_FILE: /run/secrets/lowticket_dash_user
+      DASH_PASSWORD_HASH_FILE: /run/secrets/lowticket_dash_password_hash
+      SESSION_SECRET_FILE: /run/secrets/lowticket_session_secret
+    secrets:
+      - lowticket_db_password
+      - lowticket_dash_user
+      - lowticket_dash_password_hash
+      - lowticket_session_secret
+    # interna para falar com o banco; nddNet para o Traefik.
+    networks:
+      - nddNet
+      - interna
+    deploy:
+      mode: replicated
+      # Uma réplica só: o limite de tentativas de login vive na memória do
+      # processo. Com duas, cada uma contaria à parte.
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        # Mesmo domínio, só o prefixo /api. A regra é mais longa que a do
+        # site, então o Traefik dá prioridade a ela.
+        - traefik.http.routers.lowticket-api.rule=Host(`danielsantoslara.com.br`) && PathPrefix(`/api`)
+        - traefik.http.routers.lowticket-api.entrypoints=websecure
+        - traefik.http.routers.lowticket-api.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.lowticket-api.service=lowticket-api
+        - traefik.http.services.lowticket-api.loadbalancer.server.port=3000
+        # A API está em duas redes; sem isto o Traefik pode tentar alcançá-la
+        # pela interna, que ele não enxerga. No Traefik v3 (provider swarm) o
+        # label se chama traefik.swarm.network.
+        - traefik.docker.network=nddNet
+
+  # Postgres. Só na rede interna e sem porta publicada: de fora, ninguém
+  # alcança o banco, só a API e o backup.
+  db:
+    # Digest fixo de propósito (o mesmo da ND Med): com a tag flutuante, o
+    # stack deploy re-resolve 17-alpine a cada deploy e recria o banco quando
+    # o Docker Hub republica a imagem. Atualizar o Postgres é decisão
+    # explícita, num commit.
+    image: postgres:17-alpine@sha256:f02121de6f74d30d8a94cd1d9584125e2178d7e6c377d8130112d4e52d867995
+    environment:
+      POSTGRES_USER: lowticket
+      POSTGRES_DB: lowticket
+      POSTGRES_PASSWORD_FILE: /run/secrets/lowticket_db_password
+    secrets:
+      - lowticket_db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - interna
+    deploy:
+      mode: replicated
+      replicas: 1
+      # O volume é local ao nó: o banco não pode trocar de máquina.
+      placement:
+        constraints:
+          - node.role == manager
+
+  # Backup diário do banco no volume "backups", guardando 7 dias. Os antigos
+  # só são apagados depois de um backup novo dar certo. ($$ = $ literal no
+  # compose.)
+  backup:
+    image: postgres:17-alpine@sha256:f02121de6f74d30d8a94cd1d9584125e2178d7e6c377d8130112d4e52d867995
+    environment:
+      PGHOST: db
+      PGUSER: lowticket
+      PGDATABASE: lowticket
+    secrets:
+      - lowticket_db_password
+    volumes:
+      - backups:/backups
+    networks:
+      - interna
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -o pipefail
+        export PGPASSWORD="$$(cat /run/secrets/lowticket_db_password)"
+        while true; do
+          f="/backups/lowticket-$$(date +%Y-%m-%d_%H%M).sql.gz"
+          if pg_dump --no-owner | gzip > "$$f.tmp"; then
+            mv "$$f.tmp" "$$f"
+            echo "[backup] ok: $$f"
+            find /backups -name 'lowticket-*.sql.gz' -mtime +6 -delete
+            sleep 86400
+          else
+            rm -f "$$f.tmp"
+            echo "[backup] falhou; nova tentativa em 5 min"
+            sleep 300
+          fi
+        done
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
 networks:
   nddNet:
     name: nddNet
+    external: true
+  # Só entre api, db e backup. internal = sem saída para a internet.
+  interna:
+    driver: overlay
+    internal: true
+
+volumes:
+  pgdata:
+  backups:
+
+# Criados à mão na VPS antes do primeiro deploy: ver api/README.md.
+secrets:
+  lowticket_db_password:
+    external: true
+  lowticket_dash_user:
+    external: true
+  lowticket_dash_password_hash:
+    external: true
+  lowticket_session_secret:
     external: true

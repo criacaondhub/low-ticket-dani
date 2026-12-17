@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dash do check-in | 20 funis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06120E">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="dash.css">
+</head>
+<body>
+
+<!-- Login -->
+<main id="login" class="login" hidden>
+  <form id="login-form" class="login-cartao">
+    <span class="pill">20 FUNIS · DASH</span>
+    <h1>Check-in <span class="gt">dos alunos</span></h1>
+    <label>Usuário<input id="usuario" class="campo" autocomplete="username" required></label>
+    <label>Senha<input id="senha" class="campo" type="password" autocomplete="current-password" required></label>
+    <p id="login-erro" class="erro" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- Painel -->
+<div id="painel" hidden>
+  <header class="cabeca">
+    <div>
+      <span class="pill">20 FUNIS · DASH</span>
+      <h1>Check-in <span class="gt">dos alunos</span></h1>
+      <p class="atualizado"><span class="ao-vivo" aria-hidden="true"></span><span id="atualizado">Atualizando…</span></p>
+    </div>
+    <div class="acoes">
+      <a id="csv" class="btn btn-sm" href="#">Exportar CSV</a>
+      <button id="sair" class="btn-sec" type="button">Sair</button>
+    </div>
+  </header>
+
+  <section class="numeros" aria-label="Resumo">
+    <div class="num"><span class="num-rot">Check-ins iniciados</span><strong id="n-iniciados">–</strong></div>
+    <div class="num"><span class="num-rot">Concluídos</span><strong id="n-completos">–</strong></div>
+    <div class="num"><span class="num-rot">Pararam no meio</span><strong id="n-parados">–</strong></div>
+    <div class="num destaque"><span class="num-rot">Taxa de conclusão</span><strong id="n-taxa">–</strong></div>
+  </section>
+
+  <section class="filtros" aria-label="Filtros">
+    <div class="linha">
+      <label>De<input id="f-de" type="date" class="campo campo-sm"></label>
+      <label>Até<input id="f-ate" type="date" class="campo campo-sm"></label>
+      <div class="atalhos" role="group" aria-label="Período rápido">
+        <button type="button" data-dias="0">Hoje</button>
+        <button type="button" data-dias="7">7 dias</button>
+        <button type="button" data-dias="30">30 dias</button>
+        <button type="button" data-dias="">Tudo</button>
+      </div>
+      <label>LP<select id="f-lp" class="campo campo-sm"><option value="">Todas</option><option value="v1">V1 · 20 funis</option><option value="v2">V2 · 20 formas</option><option value="sem">Sem LP</option></select></label>
+      <label>Etapa<select id="f-etapa" class="campo campo-sm"><option value="">Todas</option><option value="completo">Concluído</option><option value="andamento">Parou no meio</option></select></label>
+      <label class="busca">Busca<input id="f-q" type="search" class="campo campo-sm" placeholder="Nome, e-mail, @, qualquer resposta…"></label>
+    </div>
+    <details id="mais-filtros">
+      <summary>Filtrar por resposta e UTM</summary>
+      <div id="filtros-respostas" class="linha"></div>
+    </details>
+    <button id="limpar" type="button" class="limpar" hidden>Limpar filtros</button>
+  </section>
+
+  <section class="tabela-wrap">
+    <p id="contagem" class="contagem"></p>
+    <div class="tabela-rolagem">
+      <table>
+        <thead id="thead"></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p id="vazio" class="vazio" hidden></p>
+  </section>
+</div>
+
+<!-- Detalhe de uma pessoa -->
+<div id="detalhe" class="detalhe" hidden>
+  <div class="detalhe-fundo" data-fecha></div>
+  <aside class="detalhe-painel" role="dialog" aria-modal="true" aria-labelledby="detalhe-nome">
+    <button class="fecha" type="button" data-fecha aria-label="Fechar">×</button>
+    <div id="detalhe-conteudo"></div>
+  </aside>
+</div>
+
+<script src="dash.js"></script>
+</body>
+</html>

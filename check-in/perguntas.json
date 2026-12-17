@@ -1,0 +1,22 @@
+{
+  "_leia": "Fonte única das perguntas: a página do check-in, a API (validação) e o dash (colunas e filtros) leem este arquivo. Tipos: texto, opcao (uma), varias (várias). 'formato' (texto): telefone, email ou instagram, só ajusta o teclado e a exibição. 'curta': rótulo da coluna no dash e no CSV. Trocar o 'id' de uma pergunta que já tem respostas faz as antigas sumirem do dash (continuam no banco). RASCUNHO: perguntas provisórias até chegar a lista definitiva.",
+  "final": {
+    "grupo_whatsapp": ""
+  },
+  "perguntas": [
+    { "id": "whatsapp", "curta": "WhatsApp", "label": "Qual o seu WhatsApp?", "tipo": "texto", "formato": "telefone", "placeholder": "(11) 99999-9999" },
+    { "id": "email", "curta": "E-mail", "label": "Qual o e-mail que você usou na compra?", "tipo": "texto", "formato": "email", "placeholder": "seuemail@exemplo.com" },
+    { "id": "instagram", "curta": "Instagram", "label": "Qual o @ do seu Instagram?", "tipo": "texto", "formato": "instagram", "placeholder": "@seuinstagram" },
+    { "id": "negocio", "curta": "Negócio", "label": "Qual é o seu negócio?", "tipo": "opcao", "opcoes": ["Prestador de serviço", "Agência de marketing", "Infoprodutor", "Clínica ou consultório", "Loja física", "E-commerce", "Imobiliária / corretor", "Outro"] },
+    { "id": "papel", "curta": "Papel", "label": "Qual o seu papel no negócio?", "tipo": "opcao", "opcoes": ["Dono ou sócio", "Gestor ou funcionário", "Autônomo", "Ainda não tenho negócio"] },
+    { "id": "faturamento", "curta": "Faturamento", "label": "Qual o faturamento mensal da empresa?", "tipo": "opcao", "opcoes": ["Até R$10 mil", "R$10 a R$30 mil", "R$30 a R$100 mil", "R$100 a R$300 mil", "Mais de R$300 mil"] },
+    { "id": "time", "curta": "Time", "label": "Quantas pessoas trabalham no negócio?", "tipo": "opcao", "opcoes": ["Só eu", "2 a 5", "6 a 15", "16 a 50", "Mais de 50"] },
+    { "id": "canais", "curta": "Canais", "label": "De onde vêm seus clientes hoje?", "hint": "Marque todos que valem para você", "tipo": "varias", "opcoes": ["Indicação", "Redes sociais (orgânico)", "Tráfego pago", "Google", "Prospecção ativa", "Parcerias", "Eventos", "Base de clientes"] },
+    { "id": "funis", "curta": "Funis hoje", "label": "Quantos funis você roda hoje?", "tipo": "opcao", "opcoes": ["Nenhum estruturado", "1", "2 ou 3", "4 ou mais"] },
+    { "id": "anuncios", "curta": "Anúncios/mês", "label": "Quanto você investe em anúncios por mês?", "tipo": "opcao", "opcoes": ["Não invisto", "Até R$2 mil", "R$2 a R$10 mil", "R$10 a R$50 mil", "Mais de R$50 mil"] },
+    { "id": "dores", "curta": "Situações", "label": "Marque TODAS as situações que você vive hoje", "tipo": "varias", "opcoes": ["Um único canal sustenta tudo", "Cada lead custa mais caro", "As vendas não crescem, mesmo fazendo de tudo", "Dependo da agência ou do time para decidir o que fazer", "Tenho operação, mas falta cliente novo chegando", "Não sei quais caminhos existem"] },
+    { "id": "motivo", "curta": "Motivo da compra", "label": "Por que você comprou os 20 funis?", "tipo": "opcao", "opcoes": ["Quero parar de depender de um canal só", "Quero mais clientes e vendas", "Quero aprender a montar funis sozinho", "Acompanho o Daniel e fiquei curioso", "O preço estava bom e quis testar"] },
+    { "id": "conhece", "curta": "Conhece o Daniel", "label": "Há quanto tempo você conhece o Daniel?", "tipo": "opcao", "opcoes": ["Conheci agora", "Menos de 3 meses", "3 a 6 meses", "6 meses a 1 ano", "Mais de 1 ano"] },
+    { "id": "conversa", "curta": "Quer conversar", "label": "Gostaria de conversar com o time sobre implementar os funis no seu negócio?", "tipo": "opcao", "opcoes": ["Sim", "Não"] }
+  ]
+}

@@ -4,3 +4,5 @@
 *.zip
 build.sh
 og
+api/node_modules
+api/dist

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /check-in/
+Disallow: /api/
