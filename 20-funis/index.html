@@ -805,6 +805,16 @@
 
 </div>
 
+<script>/* UTMs (source, medium, campaign) da URL vão para o link do checkout da
+   Kiwify. Ficam guardados por 30 dias: quem chega pelo anúncio, sai e volta
+   direto depois continua atribuído a ele. Visita nova com UTM substitui o
+   conjunto inteiro, para não misturar campanhas. */
+(function(){var k=["utm_source","utm_medium","utm_campaign"],q=new URLSearchParams(location.search),u={},tem=false;
+k.forEach(function(n){var v=q.get(n);if(v){u[n]=v;tem=true;}});
+try{if(tem)localStorage.setItem("lp20_utm",JSON.stringify({v:u,t:Date.now()}));
+else{var g=JSON.parse(localStorage.getItem("lp20_utm")||"null");if(g&&g.v&&Date.now()-g.t<30*864e5)u=g.v;}}catch(e){}
+var a=document.getElementById("comprar");if(!a)return;
+try{var url=new URL(a.href);k.forEach(function(n){if(u[n])url.searchParams.set(n,u[n]);});a.href=url.toString();}catch(e){}})();</script>
 <script src="assets/vendor/lenis-1.3.31.min.js"></script>
 <script>/* Rolagem suave com inércia (Lenis, MIT, assets/vendor/). Ela já respeita o
    "reduzir movimento" do sistema; no toque do celular a rolagem segue nativa.
