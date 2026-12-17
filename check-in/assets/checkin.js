@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var CHAVE = 'checkin20';
+  var CHAVE = 'checkin20funis';
   var API = '/api/checkin';
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign'];
 
@@ -184,8 +184,9 @@
     var foco = null;
 
     if (passo === 0) {
-      box.appendChild(label('Qual o seu nome?', 'campo-0'));
-      foco = campoTexto('campo-0', { placeholder: 'Seu nome completo', autocomplete: 'name' }, est.nome, function (v) {
+      var n = (cfg && cfg.nome) || {};
+      box.appendChild(label(n.label || 'Qual seu nome?', 'campo-0'));
+      foco = campoTexto('campo-0', { placeholder: n.placeholder || 'Seu nome', autocomplete: 'name' }, est.nome, function (v) {
         est.nome = v; salva();
         if (v.trim().length >= 2) agenda('__nome', v, 900);
       });
@@ -198,16 +199,31 @@
 
       if (p.tipo === 'texto') {
         var attrs = { placeholder: p.placeholder || '' };
-        if (p.formato === 'telefone') { attrs.type = 'tel'; attrs.inputmode = 'tel'; attrs.autocomplete = 'tel'; }
+        var mascara = null;
+        var valor = est.respostas[p.id] || '';
+        if (p.formato === 'telefone') { attrs.type = 'tel'; attrs.inputmode = 'tel'; attrs.autocomplete = 'tel'; mascara = mascaraTel; }
         if (p.formato === 'email') { attrs.type = 'email'; attrs.inputmode = 'email'; attrs.autocomplete = 'email'; attrs.autocapitalize = 'off'; }
-        if (p.formato === 'instagram') { attrs.autocapitalize = 'off'; attrs.autocorrect = 'off'; }
-        foco = campoTexto(id, attrs, est.respostas[p.id] || '', function (v) {
-          est.respostas[p.id] = v; salva();
-          agenda(p.id, v.trim(), 900);
-        });
+        if (p.formato === 'instagram') { attrs.autocapitalize = 'off'; attrs.autocorrect = 'off'; attrs.spellcheck = 'false'; }
+        if (p.formato === 'numero') { attrs.inputmode = 'numeric'; mascara = mascaraReais; valor = mascaraReais(valor); }
+        if (p.formato === 'longo') attrs.longo = true;
+        foco = campoTexto(id, attrs, valor, function (v) {
+          /* Número vai só com os dígitos; o "R$ 1.000" é só para a tela. */
+          var guardar = p.formato === 'numero' ? v.replace(/\D/g, '') : v;
+          est.respostas[p.id] = guardar; salva();
+          agenda(p.id, guardar.trim(), 900);
+        }, mascara);
         box.appendChild(foco);
       } else {
         box.appendChild(opcoes(p));
+        if (p.outro) {
+          var campoOutro = campoTexto(id + '-outro', { placeholder: 'Escreva aqui', 'aria-label': p.outro }, est.respostas[p.id + '_outro'] || '', function (v) {
+            est.respostas[p.id + '_outro'] = v; salva();
+            agenda(p.id + '_outro', v.trim(), 900);
+          });
+          campoOutro.classList.add('campo-outro');
+          campoOutro.hidden = est.respostas[p.id] !== p.outro;
+          box.appendChild(campoOutro);
+        }
       }
     }
 
@@ -224,25 +240,65 @@
     return l;
   }
 
-  function campoTexto(id, attrs, valor, aoMudar) {
-    var i = document.createElement('input');
-    i.id = id; i.className = 'campo'; i.type = attrs.type || 'text'; i.value = valor; i.maxLength = 300;
-    Object.keys(attrs).forEach(function (k) { if (k !== 'type' && attrs[k]) i.setAttribute(k, attrs[k]); });
-    i.addEventListener('input', function () { el.erro.textContent = ''; aoMudar(i.value); });
+  /* (11) 98765-4321. Colado com +55 na frente, o 55 sai. */
+  function mascaraTel(v) {
+    var d = v.replace(/\D/g, '');
+    if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2);
+    d = d.slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 2) return '(' + d;
+    var r = '(' + d.slice(0, 2) + ') ', resto = d.slice(2);
+    if (resto.length <= 4) return r + resto;
+    if (d.length <= 10) return r + resto.slice(0, 4) + '-' + resto.slice(4);
+    return r + resto.slice(0, 5) + '-' + resto.slice(5);
+  }
+
+  /* R$ 100.000 (sem centavos). */
+  function mascaraReais(v) {
+    var d = String(v).replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 12);
+    return d ? 'R$ ' + Number(d).toLocaleString('pt-BR') : '';
+  }
+
+  function campoTexto(id, attrs, valor, aoMudar, mascara) {
+    var i = document.createElement(attrs.longo ? 'textarea' : 'input');
+    i.id = id; i.className = 'campo' + (attrs.longo ? ' campo-longo' : ''); i.value = valor; i.maxLength = attrs.longo ? 500 : 300;
+    if (!attrs.longo) i.type = attrs.type || 'text';
+    if (attrs.longo) i.rows = 4;
+    Object.keys(attrs).forEach(function (k) { if (k !== 'type' && k !== 'longo' && attrs[k]) i.setAttribute(k, attrs[k]); });
+    var anterior = i.value;
+    i.addEventListener('input', function (e) {
+      el.erro.textContent = '';
+      if (mascara) {
+        var v = mascara(i.value);
+        /* Apagou só um separador ("-", ".", ")"): a máscara o poria de volta
+           e o backspace pareceria travado. Apaga o dígito antes dele. */
+        if (e.inputType === 'deleteContentBackward' && v === anterior) v = mascara(anterior.replace(/\d(?=\D*$)/, ''));
+        i.value = v;
+        anterior = v;
+      }
+      aoMudar(i.value);
+    });
     return i;
   }
 
   var travaAvanco = false;
   function opcoes(p) {
     var multi = p.tipo === 'varias';
+    var exclusivas = p.exclusivas || [];
     var wrap = document.createElement('div');
     wrap.className = 'opcoes' + (multi ? ' varias' : '');
     wrap.setAttribute('role', 'group');
     var atual = est.respostas[p.id];
 
+    function pinta(lista) {
+      Array.prototype.forEach.call(wrap.children, function (x) {
+        x.setAttribute('aria-pressed', lista.indexOf(x.dataset.valor) >= 0 ? 'true' : 'false');
+      });
+    }
+
     p.opcoes.forEach(function (o) {
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'opcao';
+      b.type = 'button'; b.className = 'opcao'; b.dataset.valor = o;
       var marcado = multi ? (Array.isArray(atual) && atual.indexOf(o) >= 0) : atual === o;
       b.setAttribute('aria-pressed', marcado ? 'true' : 'false');
       var m = document.createElement('span'); m.className = 'marca';
@@ -254,16 +310,31 @@
         if (multi) {
           var lista = Array.isArray(est.respostas[p.id]) ? est.respostas[p.id].slice() : [];
           var i = lista.indexOf(o);
-          if (i >= 0) lista.splice(i, 1); else lista.push(o);
+          if (i >= 0) lista.splice(i, 1);
+          /* "Nenhum" desmarca as outras, e qualquer outra desmarca o "Nenhum". */
+          else if (exclusivas.indexOf(o) >= 0) lista = [o];
+          else lista = lista.filter(function (x) { return exclusivas.indexOf(x) < 0; }).concat(o);
           /* Na ordem da pergunta, como a API grava. */
           lista = p.opcoes.filter(function (x) { return lista.indexOf(x) >= 0; });
           est.respostas[p.id] = lista; salva();
-          b.setAttribute('aria-pressed', i >= 0 ? 'false' : 'true');
+          pinta(lista);
           agenda(p.id, lista, 500);
         } else {
           est.respostas[p.id] = o; salva();
-          Array.prototype.forEach.call(wrap.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          pinta([o]);
           agenda(p.id, o, 0);
+          var outro = document.getElementById('campo-' + est.passo + '-outro');
+          if (p.outro && o === p.outro) {
+            /* "Outro": abre o campo e espera a pessoa escrever. */
+            outro.hidden = false;
+            setTimeout(function () { outro.focus(); }, 50);
+            return;
+          }
+          if (outro && !outro.hidden) {
+            outro.hidden = true; outro.value = '';
+            delete est.respostas[p.id + '_outro']; salva();
+            agenda(p.id + '_outro', '', 0);
+          }
           /* Uma opção só: escolheu, segue (o Voltar corrige). */
           if (!travaAvanco) { travaAvanco = true; setTimeout(function () { travaAvanco = false; avanca(); }, 280); }
         }
@@ -275,15 +346,20 @@
 
   function valida() {
     var passo = est.passo;
-    if (passo === 0) return est.nome.trim().length >= 2 ? '' : 'Informe seu nome completo.';
+    if (passo === 0) return est.nome.trim().length >= 2 ? '' : 'Informe seu nome.';
     var p = perguntas[passo - 1];
     var v = est.respostas[p.id];
     if (p.tipo === 'varias') return Array.isArray(v) && v.length ? '' : 'Marque pelo menos uma opção.';
-    if (p.tipo === 'opcao') return v ? '' : 'Escolha uma opção para continuar.';
+    if (p.tipo === 'opcao') {
+      if (!v || p.opcoes.indexOf(v) < 0) return 'Escolha uma opção para continuar.';
+      if (p.outro && v === p.outro && !(est.respostas[p.id + '_outro'] || '').trim()) return 'Escreva qual é, para continuar.';
+      return '';
+    }
     v = (v || '').trim();
     if (!v) return 'Preencha esta pergunta para continuar.';
-    if (p.formato === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Confira o e-mail: parece incompleto.';
+    if (p.formato === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return 'Confira o e-mail: parece incompleto.';
     if (p.formato === 'telefone' && v.replace(/\D/g, '').length < 10) return 'Confira o número: inclua o DDD.';
+    if (p.formato === 'instagram' && /\s/.test(v)) return 'O @ não tem espaços. Confira o seu perfil.';
     return '';
   }
 
@@ -291,8 +367,8 @@
     var erro = valida();
     if (erro) { el.erro.textContent = erro; return; }
     /* Manda já a resposta desta tela, sem esperar o relógio. */
-    var campo = est.passo === 0 ? '__nome' : perguntas[est.passo - 1].id;
-    envia(campo);
+    if (est.passo === 0) envia('__nome');
+    else { var id = perguntas[est.passo - 1].id; envia(id); envia(id + '_outro'); }
     if (est.passo >= perguntas.length) return conclui();
     est.passo++; salva();
     render(true);

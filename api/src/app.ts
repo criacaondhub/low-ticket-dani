@@ -272,8 +272,19 @@ export function createApp(pool: pg.Pool, config: Config, perguntas: Map<string, 
   app.get('/checkin/respostas.csv', requireSession, async (c) => {
     const { where, params } = filtros(c.req.query())
     const { rows } = await pool.query(`SELECT ${COLUNAS} FROM checkins ${where} ORDER BY criado_em DESC`, params)
-    const lista = [...perguntas.values()]
-    const fmt = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v === 'string' ? v : null)
+    /* Os campos <id>_outro saem junto da pergunta de origem: "Outro: texto". */
+    const lista = [...perguntas.values()].filter((p) => !p.de)
+    const fmt = (p: Pergunta, r: Record<string, unknown>) => {
+      const v = r[p.id]
+      if (Array.isArray(v)) return v.join(', ')
+      if (typeof v !== 'string') return null
+      const escrito = r[`${p.id}_outro`]
+      if (p.outro && v === p.outro && typeof escrito === 'string' && escrito) return `${v}: ${escrito}`
+      /* "@fulano" sairia como '@fulano: o CSV protege célula que começa com
+         @ (fórmula no Excel). Sem o @, o perfil chega limpo. */
+      if (p.formato === 'instagram') return v.replace(/^@+/, '')
+      return v
+    }
 
     const csv = toCsv(
       [
@@ -294,7 +305,7 @@ export function createApp(pool: pg.Pool, config: Config, perguntas: Map<string, 
         r.etapa === 'completo' ? 'Concluído' : 'Parou no meio',
         r.lp ? r.lp.toUpperCase() : null,
         r.nome,
-        ...lista.map((p) => fmt(r.respostas?.[p.id])),
+        ...lista.map((p) => fmt(p, r.respostas ?? {})),
         r.ultima_pergunta ? (perguntas.get(r.ultima_pergunta)?.curta ?? r.ultima_pergunta) : null,
         ...UTM_KEYS.map((key) => r[key]),
       ]),

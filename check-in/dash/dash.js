@@ -170,6 +170,16 @@
     return v == null ? '' : String(v);
   }
 
+  /* Resposta como aparece no dash: "Outro: o que a pessoa escreveu" e a
+     meta em reais. */
+  function valor(p, respostas) {
+    var v = respostas[p.id];
+    var escrito = respostas[p.id + '_outro'];
+    if (p.outro && v === p.outro && escrito) return v + ': ' + escrito;
+    if (p.formato === 'numero' && v && /^\d+$/.test(v)) return 'R$ ' + Number(v).toLocaleString('pt-BR');
+    return v;
+  }
+
   /* Links úteis no dash: WhatsApp abre a conversa, Instagram o perfil. */
   function celula(p, v) {
     var td = document.createElement('td');
@@ -227,7 +237,7 @@
       var s = document.createElement('span'); s.className = 'etapa ' + e[0]; s.textContent = e[1];
       td.appendChild(s); tr.appendChild(td);
       var lp = add(tr, r.lp ? r.lp.toUpperCase() : '—'); lp.className = r.lp ? 'lp' : 'vazio-cel';
-      perguntas.forEach(function (p) { tr.appendChild(celula(p, r.respostas[p.id])); });
+      perguntas.forEach(function (p) { tr.appendChild(celula(p, valor(p, r.respostas))); });
       UTM.forEach(function (u) { tr.appendChild(celula(null, r[u[0]])); });
       tr.addEventListener('click', function () { detalhe(r); });
       tr.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') detalhe(r); });
@@ -270,7 +280,7 @@
       var box = document.createElement('div'); box.className = 'qa';
       var dt = document.createElement('dt'); dt.textContent = p.label;
       var dd = document.createElement('dd');
-      var v = r.respostas[p.id];
+      var v = valor(p, r.respostas);
       if (v == null || v === '' || (Array.isArray(v) && !v.length)) { dd.className = 'sem'; dd.textContent = 'Sem resposta'; }
       else if (Array.isArray(v)) {
         var ul = document.createElement('ul');
@@ -285,7 +295,7 @@
     });
     /* Respostas de perguntas que saíram do perguntas.json continuam no banco. */
     Object.keys(r.respostas).forEach(function (k) {
-      if (porId[k]) return;
+      if (porId[k] || (/_outro$/.test(k) && porId[k.replace(/_outro$/, '')])) return;
       var box = document.createElement('div'); box.className = 'qa';
       var dt = document.createElement('dt'); dt.textContent = k + ' (pergunta antiga)';
       var dd = document.createElement('dd'); dd.textContent = texto(r.respostas[k]);

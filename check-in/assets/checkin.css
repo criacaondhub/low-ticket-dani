@@ -80,6 +80,8 @@ strong { font-weight: 700; color: var(--texto); }
   background: rgba(6,18,14,.65); border: 1px solid var(--borda-2); color: var(--texto);
   font: 500 17px 'Inter', sans-serif; outline: none; transition: border-color .15s, box-shadow .15s;
 }
+.campo-longo { min-height: 120px; padding: 14px 16px; resize: vertical; line-height: 1.5; display: block; }
+.campo-outro { margin-top: -4px; }
 .campo::placeholder { color: #5E7A6C; }
 .campo:focus { border-color: var(--lima); box-shadow: 0 0 0 3px rgba(200,245,61,.18); }
 
