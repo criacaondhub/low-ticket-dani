@@ -10,8 +10,7 @@ Páginas estáticas servidas por nginx, em container no Swarm, atrás do Traefik
 
 ## Dados pendentes na LP
 A página tem marcadores `__ASSIM__` que precisam ser trocados direto no `20-funis/index.html`:
-`__CHECKOUT_URL__`, `__WHATSAPP_URL__`, `__BRAND_NAME__`, `__CNPJ__`, `__TERMS_URL__`,
-`__PRIVACY_URL__`, `__ACCESS_DURATION__`. O build de produção falha enquanto sobrar algum.
+`__WHATSAPP_URL__`, `__ACCESS_DURATION__`. O build de produção falha enquanto sobrar algum.
 
 ## Prévia (antes do deploy)
     docker build --build-arg PREVIA=1 -t lowticket:previa .
