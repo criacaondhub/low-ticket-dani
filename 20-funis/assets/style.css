@@ -32,3 +32,6 @@ details[open] summary::after{content:'–'}
 details p{padding:0 0 20px;color:#A9C2B5;line-height:1.65}
 .draft-x{display:inline-block;background:#FFE9B0;color:#5A3A00;font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){.btn,.node{animation:none}}
+
+/* A Lenis anima a rolagem; o smooth nativo por cima dela duplicaria a suavização. */
+html.lenis{scroll-behavior:auto}
