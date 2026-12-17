@@ -8,12 +8,12 @@ Páginas estáticas servidas por nginx, em container no Swarm, atrás do Traefik
 | `/20-funis/` | LP dos 20 funis de marketing (pasta `20-funis/`) |
 | `www.` | redireciona (301) para o domínio sem www |
 
-## Dados pendentes na LP
-A página tem marcadores `__ASSIM__` que precisam ser trocados direto no `20-funis/index.html`:
-`__WHATSAPP_URL__`, `__ACCESS_DURATION__`. O build de produção falha enquanto sobrar algum.
+## Dados da LP
+Os dados variáveis (checkout, WhatsApp, rodapé, FAQ) estão direto no `20-funis/index.html`.
+Se a página voltar a ter marcadores `__ASSIM__`, o build de produção falha até serem trocados.
 
 ## Prévia (antes do deploy)
-    docker build --build-arg PREVIA=1 -t lowticket:previa .
+    docker build -t lowticket:previa .
     docker rm -f lowticket-previa; docker run -d --name lowticket-previa --restart unless-stopped -p 8092:80 lowticket:previa
 
 Abre em http://IP_DA_VPS:8092/20-funis/. Para tirar do ar: `docker rm -f lowticket-previa`.
