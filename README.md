@@ -19,8 +19,7 @@ Se a página voltar a ter marcadores `__ASSIM__`, o build de produção falha at
 Abre em http://IP_DA_VPS:8092/20-funis/. Para tirar do ar: `docker rm -f lowticket-previa`.
 
 ## Deploy
-    docker build -t lowticket:latest .
-    docker stack deploy -c docker-compose.yml lowticket
-    docker service update --force --image lowticket:latest lowticket_lowticket
+    bash build.sh
 
-O DNS de `danielsantoslara.com.br` (e `www`) precisa apontar para a VPS antes, senão o Let's Encrypt não emite o certificado.
+Constrói `lowticket:latest`, faz o `docker stack deploy` (stack `lowticket`) e força a atualização do serviço `lowticket_lowticket`.
+O DNS de `danielsantoslara.com.br` e `www` aponta para a VPS; o Traefik emite o certificado sozinho.

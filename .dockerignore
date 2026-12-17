@@ -2,5 +2,5 @@
 .gitignore
 *.md
 *.zip
-deploy.sh
+build.sh
 og
