@@ -34,8 +34,17 @@
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/vendor/lenis-1.3.31.css">
+<!-- Meta Pixel do Dani: PageView ao abrir. A compra (Purchase) é da Kiwify,
+     com o mesmo pixel cadastrado no produto; aqui não se dispara Purchase. -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1589646156238426');fbq('track','PageView');</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1589646156238426&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <div style="width:100%;display:flex;flex-direction:column;overflow:hidden">
 
@@ -823,6 +832,10 @@ try{if(tem)localStorage.setItem("lp20_utm",JSON.stringify({v:u,t:Date.now()}));
 else{var g=JSON.parse(localStorage.getItem("lp20_utm")||"null");if(g&&g.v&&Date.now()-g.t<30*864e5)u=g.v;}}catch(e){}
 var a=document.getElementById("comprar");if(!a)return;
 try{var url=new URL(a.href);k.forEach(function(n){if(u[n])url.searchParams.set(n,u[n]);});a.href=url.toString();}catch(e){}})();</script>
+<script>/* Meta Pixel: InitiateCheckout no clique do botão que vai para a Kiwify.
+   content_name separa as duas versões do teste A/B no Gerenciador de Eventos. */
+(function(){var a=document.getElementById("comprar");if(!a)return;
+a.addEventListener("click",function(){if(window.fbq)fbq("track","InitiateCheckout",{content_name:"20 funis (V1)"});});})();</script>
 <script>/* Ano do rodapé pelo relógio do visitante; sem JS, fica o do HTML. */
 var ano=document.getElementById("ano");if(ano)ano.textContent=new Date().getFullYear();</script>
 <script src="assets/vendor/lenis-1.3.31.min.js"></script>

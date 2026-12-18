@@ -17,6 +17,9 @@ API com Postgres para o check-in dos alunos (pasta `api/`, ver `api/README.md`).
 Os dados variáveis (checkout, WhatsApp, rodapé, FAQ) estão direto no `index.html` de cada LP.
 LP nova: pasta na raiz do repo, `COPY` no Dockerfile e o nome na regra de barra final do `nginx.conf`.
 Imagem de compartilhamento: fonte em `og/`, gerada com `og/render.sh`.
+Meta Pixel do Dani (`1589646156238426`) nas duas LPs: PageView ao abrir e InitiateCheckout no clique do
+botão `#comprar` (`content_name` diz se é V1 ou V2). Purchase vem da Kiwify, com o pixel cadastrado nos produtos.
+O token da API de Conversões fica só na Kiwify, nunca no repositório.
 Se a página voltar a ter marcadores `__ASSIM__`, o build de produção falha até serem trocados.
 
 ## Prévia (antes do deploy)
